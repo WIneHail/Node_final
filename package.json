@@ -13,7 +13,7 @@
     "rollback:prod": "NODE_ENV=production npx knex migrate:rollback"
   },
   "engines": {
-    "node": "=12.x || =14.x || =15.x"
+    "node": "24.x"
   },
   "dependencies": {
     "@postamico/mdforge": "^0.1.0",
