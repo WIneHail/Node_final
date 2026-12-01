@@ -1,9 +1,10 @@
 const notesProvider = require("../providers/noteProvider");
 const sanitizeHtml = require("sanitize-html");
-const { mdToPdf } = require('md-to-pdf');
-const fs = require('fs');
-const path = require('path');
-
+const { mdToPdf } = require("md-to-pdf");
+const { marked } = require("marked");
+const { renderPdfFromHtml } = require("html-pdf-lite");
+const fs = require("fs");
+const path = require("path");
 
 exports.getNotes = async (age, search, user_id, page) => {
   const offset = page ? (page - 1) * 20 : 0;
@@ -61,28 +62,33 @@ exports.generatePDF = async (noteId, user_id) => {
   const note = await notesProvider.getNoteById(noteId, user_id);
   if (!note) throw new Error("Note not found");
 
-  const fontPath = path.join(__dirname, '..','..', 'public', 'fonts', 'Roboto-Regular.ttf');
-  const fontBase64 = fs.readFileSync(fontPath).toString('base64');
+  const fontPath = path.join(__dirname, "..", "..", "public", "fonts", "Roboto-Regular.ttf");
+  console.log(fontPath);
 
-  const customCss = `
-    @font-face {
-      font-family: 'MyRoboto';
-      src: url(data:font/ttf;base64,${fontBase64}) format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-    body {
-      font-family: 'MyRoboto', sans-serif;
-    }
+  const rawNote = marked.parse(note.text);
+  const htmlNote = `
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+      <meta charset="UTF-8">
+      <style>
+        body { font-family: 'Roboto-Regular', sans-serif; }
+      </style>
+    </head>
+    <body>
+      ${rawNote}
+    </body>
+    </html>
   `;
 
-  const pdf = await mdToPdf({content: note.text}, {
-    css: customCss,
-    pdf_options:{
-      format: "A4",
-    }
-  })
-  return pdf.content;
+  const pdfBuffer = await renderPdfFromHtml(htmlNote, {
+    fonts: {
+      "Roboto-Regular": {
+        regular: fontPath,
+      },
+    },
+  });
+  return pdfBuffer;
 };
 
 function addMonths(date, months) {
