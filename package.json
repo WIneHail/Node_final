@@ -34,7 +34,9 @@
     "passport-mail": "^1.0.1",
     "pg": "^8.23.1",
     "puppeteer-core": "^25.19.0",
-    "sanitize-html": "^2.18.2"
+    "sanitize-html": "^2.18.2",
+    "rimraf": "^3.0.2",
+    "rollup": "^2.35.1"
   },
   "devDependencies": {
     "@babel/core": "^7.12.10",
@@ -55,8 +57,6 @@
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-prettier": "^3.3.0",
     "regexparam": "^1.3.0",
-    "rimraf": "^3.0.2",
-    "rollup": "^2.35.1",
     "rollup-plugin-css-only": "^3.0.0",
     "rollup-plugin-livereload": "^2.0.0",
     "rollup-plugin-svelte": "^7.0.0",

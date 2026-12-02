@@ -1,19 +1,10 @@
 {
-  "version": 2,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "builds": [
-    {
-      "src": "index.js",
-      "use": "@vercel/node",
-      "config": { "includeFiles": ["views/**", "public/fonts/**"] }
-    },
-    {
-      "src": "public/**",
-      "use": "@vercel/static"
+  "outputDirectory": "public",
+  "functions": {
+    "index.js": {
+      "includeFiles": "{views/**,public/fonts/**}"
     }
-  ],
-  "routes": [
-    { "src": "/(.*\\.(js|css|png|jpg|jpeg|svg|ico|woff2?|ttf|otf))", "dest": "/public/$1" },
-    { "src": "/(.*)", "dest": "/index.js" }
-  ]
+  }
 }
