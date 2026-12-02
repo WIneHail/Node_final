@@ -1,5 +1,5 @@
 const notesProvider = require("../providers/noteProvider");
-const { marked } = require("marked");
+let markedModule;
 const { renderPdfFromHtml } = require("html-pdf-lite");
 const path = require("path");
 
@@ -58,11 +58,17 @@ exports.deleteAllArchived = async (user_id) => {
 exports.generatePDF = async (noteId, user_id) => {
   const note = await notesProvider.getNoteById(noteId, user_id);
   if (!note) throw new Error("Note not found");
+  try {
+    // eslint-disable-next-line node/no-unsupported-features/es-syntax
+    markedModule = (await import("marked")).marked;
+  } catch (e) {
+    throw new Error("Failed to load marked module: " + e.message);
+  }
 
   const fontPath = path.join(__dirname, "..", "..", "public", "fonts", "Roboto-Regular.ttf");
   console.log(fontPath);
 
-  const rawNote = marked.parse(note.text);
+  const rawNote = markedModule.parse(note.text);
   const htmlNote = `
     <!DOCTYPE html>
     <html lang="ru">
