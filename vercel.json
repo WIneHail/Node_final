@@ -1,12 +1,11 @@
 {
   "version": 2,
+  "buildCommand": "npm run build",
   "builds": [
     {
       "src": "index.js",
       "use": "@vercel/node",
-      "config": {
-        "includeFiles": ["views/**", "public/fonts/**"]
-      }
+      "config": { "includeFiles": ["views/**", "public/fonts/**"] }
     },
     {
       "src": "public/**",
@@ -14,7 +13,7 @@
     }
   ],
   "routes": [
-    { "src": "/(.*\\.(js|css|png|jpg|svg|ico|woff2?|ttf|otf))", "dest": "/public/$1" },
+    { "src": "/(.*\\.(js|css|png|jpg|jpeg|svg|ico|woff2?|ttf|otf))", "dest": "/public/$1" },
     { "src": "/(.*)", "dest": "/index.js" }
   ]
 }
