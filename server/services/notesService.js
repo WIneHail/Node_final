@@ -1,9 +1,6 @@
 const notesProvider = require("../providers/noteProvider");
-const sanitizeHtml = require("sanitize-html");
-const { mdToPdf } = require("md-to-pdf");
 const { marked } = require("marked");
 const { renderPdfFromHtml } = require("html-pdf-lite");
-const fs = require("fs");
 const path = require("path");
 
 exports.getNotes = async (age, search, user_id, page) => {
@@ -21,20 +18,20 @@ exports.getNotes = async (age, search, user_id, page) => {
 
   const hasMore = await notesProvider.getNotes(to, search, user_id, offset + 20);
   const data = await notesProvider.getNotes(to, search, user_id, offset);
-  const sanitizedData = data.map((note) => ({ ...note, title: sanitizeHtml(note.title) }));
+  const sanitizedData = data.map((note) => ({ ...note, title: note.title }));
 
   return { data: sanitizedData, hasMore: !!hasMore.length };
 };
 
 exports.createNote = async (title, text, user_id) => {
-  const sanitizedText = sanitizeHtml(text);
+  const sanitizedText = text;
   return await notesProvider.createNote(title, sanitizedText, user_id);
 };
 
 exports.getNoteById = async (id, user_id) => {
   const note = await notesProvider.getNoteById(id, user_id);
-  const sanitizedHtml = sanitizeHtml(note.text);
-  return Object.assign(note, { text: sanitizedHtml, title: sanitizeHtml(note.title) });
+  const sanitizedHtml = note.text;
+  return Object.assign(note, { text: sanitizedHtml, title: note.title });
 };
 
 exports.archiveNote = async (id, user_id) => {
@@ -46,7 +43,7 @@ exports.unarchiveNote = async (id, user_id) => {
 };
 
 exports.editNote = async (id, user_id, title, text) => {
-  const sanitizedText = sanitizeHtml(text);
+  const sanitizedText = text;
   return await notesProvider.editNote(id, user_id, title, sanitizedText);
 };
 
