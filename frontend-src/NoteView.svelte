@@ -1,7 +1,7 @@
 <script>
   import { createEventDispatcher } from "svelte";
 
-  import { getNote, archiveNote, unarchiveNote, deleteNote, getUrlPDF } from "./api";
+  import { getNote, archiveNote, unarchiveNote, deleteNote } from "./api";
   import {marked} from 'marked'
 
   import Progress from "./Progress.svelte";
