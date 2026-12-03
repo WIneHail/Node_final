@@ -19,7 +19,9 @@
       "src": "/(.*\\.(js|css|png|jpg|jpeg|svg|ico|woff2?|ttf|otf))$",
       "dest": "/public/$1"
     },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.js" }
+    {
+      "src": "/(.*)",
+      "dest": "/index.js"
+    }
   ]
 }
