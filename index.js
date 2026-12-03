@@ -7,6 +7,7 @@ const { auth } = require("./server/middlewares/auth");
 const cookieParser = require("cookie-parser");
 const userRouter = require("./server/routes/userRoute");
 const noteRouter = require("./server/routes/noteRoute");
+const path = require("path");
 
 const app = express();
 
@@ -17,7 +18,7 @@ nunjucks.configure("views", {
 
 app.set("view engine", "njk");
 app.use(cors({ origin: process.env.ALLOWED_ORIGIN, credentials: true }));
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
 app.use(express.json());
 app.use(cookieParser());
 app.use("/", userRouter);
@@ -47,3 +48,5 @@ const port = process.env.PORT || 3000;
     process.exit(1);
   }
 })();
+
+module.exports = app;
