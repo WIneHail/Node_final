@@ -10,12 +10,21 @@
       }
     },
     {
-      "src": "public/**",
+      "src": "public/**/*",
       "use": "@vercel/static"
     }
   ],
   "routes": [
-    { "src": "/(.*\\.(js|css|png|jpg|svg|ico|woff2?|ttf|otf))", "dest": "/public/$1" },
-    { "src": "/(.*)", "dest": "/index.js" }
+    {
+      "src": "/(.*\\.(js|css|png|jpg|jpeg|svg|ico|woff|woff2|ttf|otf))$",
+      "dest": "/public/$1"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.js"
+    }
   ]
 }
