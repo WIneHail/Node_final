@@ -6,8 +6,8 @@
   "keywords": [],
   "main": "index.js",
   "scripts": {
-    "start": "cross-env NODE_ENV=production knex migrate:latest && cross-env NODE_ENV=production knex seed:run && cross-env NODE_ENV=production node index.js",
-    "dev": "rimraf public/bundle.* && rollup --config && cross-env npx knex migrate:latest && npx knex seed:run && nodemon index.js -e js,njk",
+    "start": "cross-env NODE_ENV=production knex migrate:latest && cross-env NODE_ENV=production knex seed:run && cross-env NODE_ENV=production node api/index.js",
+    "dev": "rimraf public/bundle.* && rollup --config && cross-env npx knex migrate:latest && npx knex seed:run && nodemon api/index.js -e js,njk",
     "test": "echo \"Tests passed\" && exit 0",
     "build": "rimraf public/bundle.* && rollup --config",
     "rollback:prod": "NODE_ENV=production npx knex migrate:rollback"
