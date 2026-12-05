@@ -1,4 +1,4 @@
-const PREFIX = "http://localhost:3000/";
+const PREFIX = process.env.ALLOWED_ORIGIN;
 
 const req = (url, options = {}) => {
   const { body } = options;

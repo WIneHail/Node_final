@@ -36,17 +36,12 @@ app.get("/dashboard", auth(), (req, res) => {
   res.render("dashboard");
 });
 
-const port = process.env.PORT || 3000;
-
-(async () => {
-  try {
-    app.listen(port, () => {
-      console.log(`Server listening on http://localhost:${port}`);
-    });
-  } catch (error) {
-    console.error("Server start failed", error);
-    process.exit(1);
-  }
-})();
+if (process.env.NODE_ENV !== "production") {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => {
+    console.log(`Server listening on http://localhost:${port}`);
+  });
+}
+module.exports = app;
 
 module.exports = app;

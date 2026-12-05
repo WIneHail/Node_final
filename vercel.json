@@ -7,16 +7,19 @@
       "config": {
         "includeFiles": ["views/**", "public/**"]
       }
-    }
-  ],
-  "routes": [
-    {
-      "src": "/assets/(.*)",
-      "dest": "/public/assets/$1"
     },
     {
-      "src": "/(.*)",
-      "dest": "/api/index.js"
+      "src": "public/bundle.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/bundle.css",
+      "use": "@vercel/static"
     }
+  ],
+  "rewrites": [
+    { "source": "/bundle.js", "destination": "/bundle.js" },
+    { "source": "/bundle.css", "destination": "/bundle.css" },
+    { "source": "/(.*)", "destination": "/api" }
   ]
 }
