@@ -2,7 +2,7 @@
 require("dotenv").config();
 const express = require("express");
 const nunjucks = require("nunjucks");
-const cors = require("cors");
+// const cors = require("cors");
 const { auth } = require("./middlewares/auth");
 const cookieParser = require("cookie-parser");
 const userRouter = require("./routes/userRoute");
@@ -17,7 +17,7 @@ nunjucks.configure(path.join(process.cwd(), "views"), {
 });
 
 app.set("view engine", "njk");
-app.use(cors({ origin: process.env.ALLOWED_ORIGIN, credentials: true }));
+// app.use(cors({ origin: process.env.ALLOWED_ORIGIN, credentials: true }));
 app.use(express.static(path.join(process.cwd(), "public")));
 app.use(express.json());
 app.use(cookieParser());

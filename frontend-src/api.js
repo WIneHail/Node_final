@@ -1,4 +1,4 @@
-const PREFIX = process.env.ALLOWED_ORIGIN;
+const PREFIX = window.location.origin;
 
 const req = (url, options = {}) => {
   const { body } = options;
@@ -24,35 +24,35 @@ const req = (url, options = {}) => {
 };
 
 export const getNotes = ({ age, search, page } = {}) => {
-  return req(`note?page=${page}&&age=${age}&&search=${search}`, {});
+  return req(`/note?page=${page}&&age=${age}&&search=${search}`, {});
 };
 
 export const createNote = (title, text) => {
-  return req(`note/new`, { method: "POST", body: { title, text } });
+  return req(`/note/new`, { method: "POST", body: { title, text } });
 };
 
 export const getNote = (id) => {
-  return req(`note/${id}`, {});
+  return req(`/note/${id}`, {});
 };
 
 export const archiveNote = (id) => {
-  return req(`note/${id}/archive`, { method: "PATCH" });
+  return req(`/note/${id}/archive`, { method: "PATCH" });
 };
 
 export const unarchiveNote = (id) => {
-  return req(`note/${id}/unarchive`, { method: "PATCH" });
+  return req(`/note/${id}/unarchive`, { method: "PATCH" });
 };
 
 export const editNote = (id, title, text) => {
-  return req(`note/${id}/edit`, { method: "PATCH", body: { title, text } });
+  return req(`/note/${id}/edit`, { method: "PATCH", body: { title, text } });
 };
 
 export const deleteNote = (id) => {
-  return req(`note/${id}`, { method: "DELETE" });
+  return req(`/note/${id}`, { method: "DELETE" });
 };
 
 export const deleteAllArchived = () => {
-  return req(`note/archive/delete`, { method: "DELETE" });
+  return req(`/note/archive/delete`, { method: "DELETE" });
 };
 
 // export const getUrlPDF = async (id) => {

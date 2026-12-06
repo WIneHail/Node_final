@@ -7,6 +7,7 @@ const { babel } = require("@rollup/plugin-babel");
 const livereload = require("rollup-plugin-livereload");
 const { terser } = require("rollup-plugin-terser");
 const css = require("rollup-plugin-css-only");
+require("dotenv").config();
 
 const production = !process.env.ROLLUP_WATCH;
 
@@ -51,4 +52,6 @@ module.exports = {
   watch: {
     clearScreen: false,
   },
+
+  external: ["pdfkit"],
 };

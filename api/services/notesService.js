@@ -3,6 +3,7 @@ const { marked } = require("marked");
 const sanitizeHtml = require("sanitize-html");
 const { renderPdfFromHtml } = require("html-pdf-lite");
 const path = require("path");
+const fs = require("fs");
 
 exports.getNotes = async (age, search, user_id, page) => {
   const offset = page ? (page - 1) * 20 : 0;
@@ -60,8 +61,14 @@ exports.generatePDF = async (noteId, user_id) => {
   const note = await notesProvider.getNoteById(noteId, user_id);
   if (!note) throw new Error("Note not found");
 
-  const fontPath = path.join(__dirname, "..", "..", "public", "fonts", "Roboto-Regular.ttf");
-  console.log(fontPath);
+  const fontPath = path.join(process.cwd(), "public", "fonts", "Roboto-Regular.ttf");
+
+  console.log("font existing:", fs.existsSync(fontPath));
+
+  if (!fs.existsSync(fontPath)) {
+    const dir = path.join(process.cwd(), "public", "fonts");
+    console.error("fonts dir:", fs.existsSync(dir) ? fs.readdirSync(dir) : "MISSING");
+  }
 
   const rawNote = marked.parse(note.text);
   const htmlNote = `
@@ -70,7 +77,13 @@ exports.generatePDF = async (noteId, user_id) => {
     <head>
       <meta charset="UTF-8">
       <style>
-        body { font-family: 'Roboto-Regular', sans-serif; }
+        @font-face {
+          font-family: 'Roboto-Regular';
+          src: url(${fontPath}) format('truetype');
+        }
+        * {
+          font-family: 'Roboto-Regular' !important;
+        }
       </style>
     </head>
     <body>
@@ -83,7 +96,11 @@ exports.generatePDF = async (noteId, user_id) => {
     fonts: {
       "Roboto-Regular": {
         regular: fontPath,
+        bold: fontPath,
+        italic: fontPath,
+        boldItalic: fontPath,
       },
+      autoResolveFonts: false,
     },
   });
   return pdfBuffer;
