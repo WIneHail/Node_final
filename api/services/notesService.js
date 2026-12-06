@@ -63,13 +63,6 @@ exports.generatePDF = async (noteId, user_id) => {
 
   const fontPath = path.join(__dirname, "..", "..", "public", "fonts", "Roboto-Regular.ttf");
 
-  // console.log("font existing:", fs.existsSync(fontPath));
-
-  // if (!fs.existsSync(fontPath)) {
-  //   const dir = path.join(process.cwd(), "public", "fonts");
-  //   console.error("fonts dir:", fs.existsSync(dir) ? fs.readdirSync(dir) : "MISSING");
-  // }
-
   const rawNote = marked.parse(note.text);
   const htmlNote = `
     <!DOCTYPE html>
@@ -91,43 +84,9 @@ exports.generatePDF = async (noteId, user_id) => {
       "Roboto-Regular": {
         regular: fontPath,
       },
+      autoResolveFonts: false,
     },
   });
-  return pdfBuffer;
-
-  // const rawNote = marked.parse(note.text);
-  // const htmlNote = `
-  //   <!DOCTYPE html>
-  //   <html lang="ru">
-  //   <head>
-  //     <meta charset="UTF-8">
-  //     <style>
-  //       @font-face {
-  //         font-family: 'Roboto-Regular';
-  //         src: url(${fontPath}) format('truetype');
-  //       }
-  //       * {
-  //         font-family: 'Roboto-Regular' !important;
-  //       }
-  //     </style>
-  //   </head>
-  //   <body>
-  //     ${rawNote}
-  //   </body>
-  //   </html>
-  // `;
-
-  // const pdfBuffer = await renderPdfFromHtml(htmlNote, {
-  //   fonts: {
-  //     "Roboto-Regular": {
-  //       regular: fontPath,
-  //       bold: fontPath,
-  //       italic: fontPath,
-  //       boldItalic: fontPath,
-  //     },
-  //     autoResolveFonts: false,
-  //   },
-  // });
   return pdfBuffer;
 };
 
